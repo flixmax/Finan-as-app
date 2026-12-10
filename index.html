@@ -1333,7 +1333,8 @@ function desenhar() {
   $('criar').hidden = !(i >= 0 && i === meses.length - 1);
 
   const gastos = m.despesas.filter(x => x.cat !== INV);
-  const ent = soma(m.entradas), des = soma(gastos), inv = soma(m.despesas) - des, saldo = ent - des - inv;
+  const ent = soma(m.entradas), des = soma(gastos), inv = soma(m.despesas) - des;
+  const pagas = soma(gastos.filter(x => x.pago)), saldo = ent - pagas - inv;
   $('tEnt').textContent = BRL(ent);
   $('tDes').textContent = BRL(des);
   const pend = gastos.filter(x => !x.pago);

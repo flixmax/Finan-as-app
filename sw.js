@@ -1,5 +1,5 @@
 // Ao alterar arquivos do app, aumente a versão para forçar a limpeza do cache antigo.
-const CACHE_NAME = 'financas-app-v2';
+const CACHE_NAME = 'financas-app-v3';
 const urlsToCache = [
   './',
   './index.html',
