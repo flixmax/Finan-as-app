@@ -1212,7 +1212,7 @@ button.badge{cursor:pointer;min-height:32px}
 <div id="screen-resumo" class="screen">
   <div class="app-header"><h1>Resumo do mês</h1></div>
   <div class="app-content">
-    <div class="card-section"><div class="expense-item"><span>Entradas</span><span id="tEnt" class="amount pos"></span></div><div class="expense-item"><span>Despesas</span><span id="tDes" class="amount neg"></span></div><div class="expense-item"><span>Investido</span><span id="tInv" class="amount "></span></div><div class="expense-item"><span>Falta pagar</span><span id="tPag" class="amount "></span></div><div class="expense-item"><span>Saldo</span><span id="tSal2" class="amount strong"></span></div></div>
+    <div class="card-section"><div class="expense-item"><span>Entradas</span><span id="tEnt" class="amount pos"></span></div><div class="expense-item"><span>Despesas</span><span id="tDes" class="amount neg"></span></div><div class="expense-item"><span>Falta pagar até dia 14</span><span id="tPag14" class="amount"></span></div><div class="expense-item"><span>Falta pagar do dia 15 ao 30</span><span id="tPag" class="amount "></span></div><div class="expense-item"><span>Saldo</span><span id="tSal2" class="amount strong"></span></div></div>
     <div class="card-section"><h3>Por categoria</h3><div id="categorias"></div></div>
     <div class="card-section"><h3>Cópia de segurança</h3><div class="tap-hint">Seus dados ficam só neste celular.</div>
       <button type="button" id="baixar" class="btn-scan-sheet">Baixar cópia dos dados</button>
@@ -1336,8 +1336,10 @@ function desenhar() {
   const ent = soma(m.entradas), des = soma(gastos), inv = soma(m.despesas) - des, saldo = ent - des - inv;
   $('tEnt').textContent = BRL(ent);
   $('tDes').textContent = BRL(des);
-  $('tInv').textContent = BRL(inv);
-  $('tPag').textContent = BRL(soma(gastos.filter(x => !x.pago)));
+  const pend = gastos.filter(x => !x.pago);
+  const ate14 = pend.filter(x => x.venc && x.venc <= 14);
+  $('tPag14').textContent = BRL(soma(ate14));
+  $('tPag').textContent = BRL(soma(pend.filter(x => !ate14.includes(x))));
   $('tSal').textContent = $('tSal2').textContent = BRL(saldo);
 
   const termo = $('busca').value.toLowerCase();
